@@ -4,25 +4,58 @@ Questa repository è pensata per definire una struttura comune a tutto il codice
 
 La struttura intende seguire delle semplici regole di buonsenso per dare una buona organizzazione al codice e agli asset, per impedire alla vena creativa che accompagna la fase di creazione delle animazioni di prendere il sopravvento sullo spirito preciso e ordinato dell'informatico.
 
+## Struttura di lavoro: ManimProjects
+Questa repository **non** contiene né un ambiente virtuale né i propri `assets`: vive dentro la cartella condivisa `ManimProjects/`, che contiene l'unico ambiente Python (`.venv`), le dipendenze, gli `assets/` e `custom-mobjects/`, e al suo interno tutte le repository delle animazioni:
+
+```
+ManimProjects/
+├── .venv/                  # unico ambiente per tutte le repo
+├── pyproject.toml          # dipendenze condivise (manim, ...)
+├── .python-version         # versione di Python condivisa
+├── assets/                 # imgs/, fonts/, videos/ condivisi
+├── custom-mobjects/        # oggetti Manim riutilizzabili
+├── <repo-serata-1>/        # questa repo (da template)
+└── <repo-serata-2>/
+```
+
+La cartella viene gestita con il tool da riga di comando [`mpm`](https://github.com/ipitagorici/mpm).
+
+> [!WARNING]
+> Non aggiungere `pyproject.toml`, `uv.lock` o `.python-version` dentro questa repo: `uv run` userebbe un ambiente separato invece di quello condiviso. Per aggiungere pacchetti usa `mpm add <pacchetto>`.
+
 ## Come compilare un'animazione
 ### Prerequisiti software
-1. Questo progetto utilizza `uv` (doc. ufficiale: https://docs.astral.sh/uv/) come project manager di Python.
-    - installalo guardando la documentazione ufficiale oppure tramite il seguente comando:
+1. Questo progetto utilizza `uv` (doc. ufficiale: https://docs.astral.sh/uv/) come project manager di Python, `git` e la GitHub CLI `gh` (https://cli.github.com, poi `gh auth login`).
+    - installa `uv` guardando la documentazione ufficiale oppure tramite il seguente comando:
 
 ```sh
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-2. Assicurati di aver installato le dipendenze necessarie a `manim` per poter funzionare correttamente (i.e. su MacOS. `cairo`, `pkg-config`, consulta la [documentazione](https://docs.manim.community/en/stable/installation/uv.html) per le istruzioni di installazione personalizzate per il tuo OS.)
+    - installa `mpm` (richiede Rust):
+
+```sh
+cargo install --git https://github.com/ipitagorici/mpm
+```
+
+2. Crea la cartella `ManimProjects` (con ambiente, `manim`, assets e custom-mobjects) e clona questa repo al suo interno:
+```sh
+mpm init
+cd ManimProjects
+mpm clone <creator> <repo>      # oppure: mpm clone <link>
+```
+    - altri comandi utili: `mpm add <pacchetto>`, `mpm remove <pacchetto>`, `mpm python <versione>`, `mpm upgrade`, `mpm sync`.
+
+3. Assicurati di aver installato le dipendenze necessarie a `manim` per poter funzionare correttamente (i.e. su MacOS. `cairo`, `pkg-config`, consulta la [documentazione](https://docs.manim.community/en/stable/installation/uv.html) per le istruzioni di installazione personalizzate per il tuo OS.)
 
 > [!IMPORTANT] 
-> **Versione Python** — Versione di Python richiesta: 3.13 (vedasi il file [`.python-version`](.python-version))
+> **Versione Python** — Versione di Python richiesta: 3.13 (vedasi il file `.python-version` nella root di `ManimProjects`; si cambia con `mpm python <versione>`)
     
 > [!IMPORTANT]
 > **LaTex** — Anche se la guida ufficiale di Manim segnala LaTex come dipendenza opzionale per Manim, è caldamente consigliato installarlo in qualsiasi caso (altrimenti oggetti come `Tex` o `MathTex` non sono utilizzabili).
 > - Ricorda: riavvia il sistema una volta installato tutto quanto!
 
-3. Una volta fatto, è possibile lanciare il seguente comando per verificare la correttezza delle installazioni effettuate:
+4. Una volta fatto, è possibile lanciare il seguente comando per verificare la correttezza delle installazioni effettuate:
 ```sh
 uv run manim checkhealth
 ```
@@ -38,7 +71,7 @@ Checking whether your installation of Manim Community is healthy...
 - assicurarsi di avere tutte le voci spuntate con `PASSED`!
 
 ### Da linea di comando
-Aprendo un terminale nella root del progetto, è possibile digitare
+Aprendo un terminale nella root di questa repo (dentro `ManimProjects/`), è possibile digitare
 ```sh
 uv run manim -pqm TestScene.py
 ```
@@ -83,7 +116,7 @@ Alcune indicazioni generali:
 - tutti i file sorgente delle animazioni dovrebbero essere memorizzati nella cartella `src/`, la cui organizzazione interna varia a seconda della scaletta della serata:
   - se la serata prevede più relazioni, è bene creare una cartella per relazione il cui nome include anche l'ordine di quest'ultima all'interno della scaletta (ad esempio, `04-Archita` se l'intervento su Archita è al quarto posto tra gli interventi in scaletta);
   - ogni sottocartella riprende il numero della cartella padre + il numero della sottoparte (i.e. `04-Archita/04-01-Storia/`)
-- immagini o altri file utilizzati all'interno delle animazioni vanno salvati nella cartella `assets/`;
+- immagini o altri file utilizzati all'interno delle animazioni vanno salvati nella cartella condivisa `ManimProjects/assets/` (un livello sopra questa repo). Il file `manim.cfg` imposta `assets_dir = ../assets`, quindi nel codice si usano percorsi relativi ad essa (i.e. `ImageMobject("imgs/logo.png")`, non `assets/imgs/logo.png`);
 - naming convention per i file:
   - usare il PascalCase per i file (i.e. `NomeMoltoLungo.py`),
   - quando si rende necessario inserire un numero, possibilmente precederlo da uno `0` se si tratta di una singola cifra (ad esempio: `9 => 09`);
