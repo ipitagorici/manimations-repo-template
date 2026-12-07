@@ -18,10 +18,10 @@ ManimProjects/
 └── <repo-serata-2>/
 ```
 
-La cartella viene gestita con il tool da riga di comando [`mpm`](https://github.com/ipitagorici/mpm).
+La cartella viene gestita con il tool da riga di comando [`manimpm`](https://github.com/ipitagorici/mpm).
 
 > [!WARNING]
-> Non aggiungere `pyproject.toml`, `uv.lock` o `.python-version` dentro questa repo: `uv run` userebbe un ambiente separato invece di quello condiviso. Per aggiungere pacchetti usa `mpm add <pacchetto>`.
+> Non aggiungere `pyproject.toml`, `uv.lock` o `.python-version` dentro questa repo: `uv run` userebbe un ambiente separato invece di quello condiviso. Per aggiungere pacchetti usa `manimpm add <pacchetto>`.
 
 ## Come compilare un'animazione
 ### Prerequisiti software
@@ -32,7 +32,7 @@ La cartella viene gestita con il tool da riga di comando [`mpm`](https://github.
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-    - installa `mpm` (richiede Rust):
+    - installa `manimpm` (richiede Rust):
 
 ```sh
 cargo install --git https://github.com/ipitagorici/mpm
@@ -40,20 +40,20 @@ cargo install --git https://github.com/ipitagorici/mpm
 
 2. Crea la cartella `ManimProjects` (con ambiente, `manim`, assets e custom-mobjects) e clona questa repo al suo interno:
 ```sh
-mpm init
+manimpm init
 cd ManimProjects
-mpm clone <creator> <repo>      # oppure: mpm clone <link>
+manimpm clone <creator> <repo>      # oppure: manimpm clone <link>
 ```
-    - altri comandi utili: `mpm add <pacchetto>`, `mpm remove <pacchetto>`, `mpm python <versione>`, `mpm upgrade`, `mpm sync`.
+    - altri comandi utili: `manimpm add <pacchetto>`, `manimpm remove <pacchetto>`, `manimpm python <versione>`, `manimpm upgrade`, `manimpm sync`.
 
 3. Assicurati di aver installato le dipendenze necessarie a `manim` per poter funzionare correttamente (i.e. su MacOS. `cairo`, `pkg-config`, consulta la [documentazione](https://docs.manim.community/en/stable/installation/uv.html) per le istruzioni di installazione personalizzate per il tuo OS.)
 
 > [!IMPORTANT] 
-> **Versione Python** — Versione di Python richiesta: 3.13 (vedasi il file `.python-version` nella root di `ManimProjects`; si cambia con `mpm python <versione>`)
+> **Versione Python** — Versione di Python richiesta: 3.13 (vedasi il file `.python-version` nella root di `ManimProjects`; si cambia con `manimpm python <versione>`)
     
 > [!IMPORTANT]
 > **LaTex** — Anche se la guida ufficiale di Manim segnala LaTex come dipendenza opzionale per Manim, è caldamente consigliato installarlo in qualsiasi caso (altrimenti oggetti come `Tex` o `MathTex` non sono utilizzabili).
-> - `mpm doctor` verifica cosa manca e `mpm doctor --fix` installa LaTeX (MiKTeX su Windows, MacTeX su macOS, TeX Live su Linux).
+> - `manimpm doctor` verifica cosa manca e `manimpm doctor --fix` installa LaTeX (MiKTeX su Windows, MacTeX su macOS, TeX Live su Linux).
 > - Ricorda: riavvia il terminale (o il sistema) una volta installato tutto quanto!
 
 4. Una volta fatto, è possibile lanciare il seguente comando per verificare la correttezza delle installazioni effettuate:
