@@ -8,9 +8,14 @@ import importlib.util
 from datetime import datetime
 from pathlib import Path
 
-from colorama import init as colorama_init
-from colorama import Fore
-from colorama import Style
+class Fore:
+    RED = "\033[31m"
+    YELLOW = "\033[33m"
+    GREEN = "\033[32m"
+    BLUE = "\033[34m"
+
+class Style:
+    RESET_ALL = "\033[0m"
 
 RATEOS = {
     "16:9": "1920,1080", # Default
@@ -176,5 +181,4 @@ def main():
         log("INFO", "Media folder cleared.")
 
 if __name__ == "__main__":
-    colorama_init()
     main()
