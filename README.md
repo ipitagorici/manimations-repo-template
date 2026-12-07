@@ -53,7 +53,8 @@ mpm clone <creator> <repo>      # oppure: mpm clone <link>
     
 > [!IMPORTANT]
 > **LaTex** — Anche se la guida ufficiale di Manim segnala LaTex come dipendenza opzionale per Manim, è caldamente consigliato installarlo in qualsiasi caso (altrimenti oggetti come `Tex` o `MathTex` non sono utilizzabili).
-> - Ricorda: riavvia il sistema una volta installato tutto quanto!
+> - `mpm doctor` verifica cosa manca e `mpm doctor --fix` installa LaTeX (MiKTeX su Windows, MacTeX su macOS, TeX Live su Linux).
+> - Ricorda: riavvia il terminale (o il sistema) una volta installato tutto quanto!
 
 4. Una volta fatto, è possibile lanciare il seguente comando per verificare la correttezza delle installazioni effettuate:
 ```sh
