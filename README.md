@@ -44,6 +44,7 @@ manimpm init
 cd ManimProjects
 manimpm clone <creator> <repo>      # oppure: manimpm clone <link>
 ```
+    - `manimpm new <nome>` crea una nuova repo da questo template dentro `ManimProjects` (con `--github <owner>` la crea anche su GitHub); `manimpm fix [repo]` adegua una repo esistente a questa struttura (prima prova con `--dry-run`).
     - altri comandi utili: `manimpm add <pacchetto>`, `manimpm remove <pacchetto>`, `manimpm python <versione>`, `manimpm upgrade`, `manimpm sync`.
 
 3. Assicurati di aver installato le dipendenze necessarie a `manim` per poter funzionare correttamente (i.e. su MacOS. `cairo`, `pkg-config`, consulta la [documentazione](https://docs.manim.community/en/stable/installation/uv.html) per le istruzioni di installazione personalizzate per il tuo OS.)
