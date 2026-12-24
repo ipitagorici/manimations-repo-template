@@ -5,7 +5,7 @@ Questa repository è pensata per definire una struttura comune a tutto il codice
 La struttura intende seguire delle semplici regole di buonsenso per dare una buona organizzazione al codice e agli asset, per impedire alla vena creativa che accompagna la fase di creazione delle animazioni di prendere il sopravvento sullo spirito preciso e ordinato dell'informatico.
 
 ## Struttura di lavoro: ManimProjects
-Questa repository **non** contiene né un ambiente virtuale né i propri `assets`: vive dentro la cartella condivisa `ManimProjects/`, che contiene l'unico ambiente Python (`.venv`), le dipendenze, gli `assets/` e `custom-mobjects/`, e al suo interno tutte le repository delle animazioni:
+Questa repository **non** contiene un ambiente virtuale (e nemmeno gli `assets` condivisi): vive dentro la cartella condivisa `ManimProjects/`, che contiene l'unico ambiente Python (`.venv`), le dipendenze, gli `assets/` e `custom-mobjects/`, e al suo interno tutte le repository delle animazioni:
 
 ```
 ManimProjects/
@@ -15,6 +15,7 @@ ManimProjects/
 ├── assets/                 # imgs/, fonts/, videos/ condivisi
 ├── custom-mobjects/        # oggetti Manim riutilizzabili
 ├── <repo-serata-1>/        # questa repo (da template)
+│   └── assets/             # imgs/, fonts/, videos/ specifici di questa repo
 └── <repo-serata-2>/
 ```
 
@@ -118,7 +119,10 @@ Alcune indicazioni generali:
 - tutti i file sorgente delle animazioni dovrebbero essere memorizzati nella cartella `src/`, la cui organizzazione interna varia a seconda della scaletta della serata:
   - se la serata prevede più relazioni, è bene creare una cartella per relazione il cui nome include anche l'ordine di quest'ultima all'interno della scaletta (ad esempio, `04-Archita` se l'intervento su Archita è al quarto posto tra gli interventi in scaletta);
   - ogni sottocartella riprende il numero della cartella padre + il numero della sottoparte (i.e. `04-Archita/04-01-Storia/`)
-- immagini o altri file utilizzati all'interno delle animazioni vanno salvati nella cartella condivisa `ManimProjects/assets/` (un livello sopra questa repo). Il file `manim.cfg` imposta `assets_dir = ../assets`, quindi nel codice si usano percorsi relativi ad essa (i.e. `ImageMobject("imgs/logo.png")`, non `assets/imgs/logo.png`);
+- immagini o altri file utilizzati all'interno delle animazioni vanno salvati in una di due cartelle `assets/`, entrambe con le stesse sottocartelle (`imgs/`, `fonts/`, `videos/`):
+  - **condivisa**, `ManimProjects/assets/` (un livello sopra questa repo), per ciò che serve a più repo (loghi, font...). Il file `manim.cfg` imposta `assets_dir = ../assets`, quindi nel codice si usano percorsi relativi ad essa (i.e. `ImageMobject("imgs/logo.png")`);
+  - **specifica della repo**, `assets/` dentro questa repo, per ciò che serve solo a questa serata. Manim cerca prima il percorso relativo alla cartella da cui viene lanciato (la repo), quindi si usa `ImageMobject("assets/imgs/slide.png")`;
+  - le sottocartelle di `assets/` contengono un file `.gitkeep` che permette a git di tenerle anche quando sono vuote: non eliminarlo;
 - naming convention per i file:
   - usare il PascalCase per i file (i.e. `NomeMoltoLungo.py`),
   - quando si rende necessario inserire un numero, possibilmente precederlo da uno `0` se si tratta di una singola cifra (ad esempio: `9 => 09`);
