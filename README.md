@@ -124,5 +124,5 @@ Alcune indicazioni generali:
   - **specifica della repo**, `assets/` dentro questa repo, per ciò che serve solo a questa serata. Manim cerca prima il percorso relativo alla cartella da cui viene lanciato (la repo), quindi si usa `ImageMobject("assets/imgs/slide.png")`;
   - le sottocartelle di `assets/` contengono un file `.gitkeep` che permette a git di tenerle anche quando sono vuote: non eliminarlo;
 - naming convention per i file:
-  - usare il PascalCase per i file (i.e. `NomeMoltoLungo.py`),
+  - usare il camelCase per i file (i.e. `nomeMoltoLungo.py`; i nomi delle classi restano in PascalCase, come da convenzione Python),
   - quando si rende necessario inserire un numero, possibilmente precederlo da uno `0` se si tratta di una singola cifra (ad esempio: `9 => 09`);
